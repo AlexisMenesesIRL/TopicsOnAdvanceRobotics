@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teleoperation Robots Course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Light Gray (Slate-50) */
+            color: #334155; /* Dark Gray-Blue (Slate-700) */
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #2563eb, #0284c7); /* Blue-600 to Sky-600 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-glow {
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+        }
+        /* Style for targeted section to ensure it fills the screen */
+        section:target {
+            scroll-margin-top: 60px; /* Adjust based on header height */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-slate-200">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="assets/pucp-logo.png" alt="PUCP Logo" class="h-8 md:h-10">
+                <h1 class="text-xl font-bold text-slate-800 hidden sm:block">Teleoperation Robots</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#vision" class="text-slate-500 hover:text-slate-900 transition">Vision</a>
+                <a href="#objectives" class="text-slate-500 hover:text-slate-900 transition">Objectives</a>
+                <a href="#labs" class="text-slate-500 hover:text-slate-900 transition">Labs</a>
+                <a href="#structure" class="text-slate-500 hover:text-slate-900 transition">Structure</a>
+                <a href="#project" class="text-slate-500 hover:text-slate-900 transition">Project</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center justify-center text-center relative overflow-hidden pt-16">
+            <div class="absolute inset-0 z-0">
+                <img src="hero-background.png" 
+                     alt="A robotic hand touching a human hand" 
+                     class="w-full h-full object-cover opacity-20"
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/f1f5f9/475569?text=Image+Not+Found';">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent"></div>
+            </div>
+            
+            <div class="relative z-10 px-6">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-tight mb-4">
+                    <span class="gradient-text">Teleoperation Robots</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">
+                    An Interdisciplinary Course for Mechatronics & Telecommunications Engineering
+                </p>
+            </div>
+        </section>
+
+        <section id="vision" class="min-h-screen flex items-center justify-center py-20 md:py-32 section-glow">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-slate-900">The Vision: <span class="gradient-text">Bridging Two Worlds</span></h2>
+                <p class="text-lg text-slate-600 max-w-4xl mx-auto leading-relaxed">
+                    This course is not just about robots. It's not just about networks. It's about the **critical link** where they meet. We explore how a physical machine, its motion, and its senses are fundamentally constrained and enabled by the communication channel that connects it to a human operator. You will learn to build a complete system, from the electrical signals in the robot's motors to the wireless packets flying through the air.
+                </p>
+            </div>
+        </section>
+
+        <section id="for-whom" class="min-h-screen flex items-center justify-center py-20 md:py-24 bg-slate-100/50">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <div class="flex justify-center mb-4">
+                            <i data-lucide="cpu" class="w-12 h-12 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-blue-600">For Mechatronics Engineers</h3>
+                        <p class="text-slate-600">
+                            You will learn to design and control robots that operate under real-world, non-ideal network conditions. You will see how network latency and jitter directly impact the stability of your controllers.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <div class="flex justify-center mb-4">
+                            <i data-lucide="wifi" class="w-12 h-12 text-sky-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-sky-600">For Telecommunications Engineers</h3>
+                        <p class="text-slate-600">
+                            You will learn to design and configure communication networks for a high-stakes, real-time application. You will use a physical robot as the ultimate testbed to validate your network's performance, reliability, and security.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="questions" class="min-h-screen flex items-center justify-center py-20 md:py-32 section-glow">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Key Questions We Will Answer</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">How do we translate human intent into robotic motion?</div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">How does a 100ms delay impact a robot's stability?</div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">How do we design a reliable wireless link for critical commands?</div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">How can a control system remain stable on a slow network?</div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">How do we build a system secure from cyber threats?</div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">How can we make a robot "smarter" to assist an operator?</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="objectives" class="min-h-screen flex items-center justify-center py-20 md:py-24 bg-slate-100/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Course Objectives</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="flex items-start space-x-4">
+                        <span class="font-bold text-blue-600">RE1</span>
+                        <p class="text-slate-600">**Analyze** the core components of a cyber-physical system.</p>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <span class="font-bold text-blue-600">RE2</span>
+                        <p class="text-slate-600">**Implement** robotic software systems using ROS 2.</p>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <span class="font-bold text-blue-600">RE3</span>
+                        <p class="text-slate-600">**Design and Tune** closed-loop PID controllers for stability.</p>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <span class="font-bold text-blue-600">RE4</span>
+                        <p class="text-slate-600">**Configure and Evaluate** a wireless link for robotic communication.</p>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <span class="font-bold text-blue-600">RE5</span>
+                        <p class="text-slate-600">**Integrate** physical hardware into a complete teleoperation system.</p>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <span class="font-bold text-blue-600">RE6</span>
+                        <p class="text-slate-600">**Apply** advanced concepts like shared autonomy and cybersecurity.</p>
+                    </div>
+                    <div class="flex items-start space-x-4 md:col-span-2 lg:col-span-1">
+                        <span class="font-bold text-blue-600">RE7</span>
+                        <p class="text-slate-600">**Validate** system performance through experimentation and data analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="tech" class="min-h-screen flex items-center justify-center py-20 md:py-32 section-glow">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Core Technologies You Will Master</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-center text-slate-800">Software</h3>
+                        <ul class="space-y-4 text-center">
+                            <li class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">Python Programming Language</li>
+                            <li class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">Robot Operating System (ROS 2)</li>
+                            <li class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">Gazebo (3D Robot Simulator)</li>
+                            <li class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">Wireshark (Network Protocol Analyzer)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-center text-slate-800">Hardware</h3>
+                         <ul class="space-y-4 text-center">
+                            <li class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">Multi-DOF Robotic Hands</li>
+                            <li class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">Configurable Wi-Fi Access Points</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="labs" class="min-h-screen flex items-center justify-center py-20 md:py-24 bg-slate-100/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">From Theory to Practice: <span class="gradient-text">Our Labs</span></h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        <i data-lucide="hand-metal" class="w-8 h-8 mb-3 text-blue-600"></i>
+                        <h3 class="font-semibold mb-2 text-slate-800">Physical Hardware Interfacing</h3>
+                        <p class="text-sm text-slate-600">Connect to and control a real robotic hand for the first time using ROS 2.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        <i data-lucide="bar-chart-horizontal" class="w-8 h-8 mb-3 text-blue-600"></i>
+                        <h3 class="font-semibold mb-2 text-slate-800">Wireless Link Analysis</h3>
+                        <p class="text-sm text-slate-600">Set up a line-of-sight Wi-Fi link and empirically measure its latency, jitter, and signal strength.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        <i data-lucide="sliders-horizontal" class="w-8 h-8 mb-3 text-blue-600"></i>
+                        <h3 class="font-semibold mb-2 text-slate-800">PID Controller Tuning</h3>
+                        <p class="text-sm text-slate-600">Implement and tune a feedback controller on the physical robot for stable and responsive motion.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        <i data-lucide="shield" class="w-8 h-8 mb-3 text-blue-600"></i>
+                        <h3 class="font-semibold mb-2 text-slate-800">Cybersecurity Implementation</h3>
+                        <p class="text-sm text-slate-600">Create a secure system by enabling encryption and analyzing network traffic with Wireshark.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        <i data-lucide="users" class="w-8 h-8 mb-3 text-blue-600"></i>
+                        <h3 class="font-semibold mb-2 text-slate-800">Shared Autonomy & Virtual Fixtures</h3>
+                        <p class="text-sm text-slate-600">Program intelligent assists that prevent the robot from entering unsafe zones.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        <i data-lucide="clipboard-check" class="w-8 h-8 mb-3 text-blue-600"></i>
+                        <h3 class="font-semibold mb-2 text-slate-800">Automated System Validation</h3>
+                        <p class="text-sm text-slate-600">Write scripts to automate testing and generate quantitative performance reports.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="structure" class="min-h-screen flex items-center justify-center py-20 md:py-32 section-glow">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Course Structure: A 16-Week Journey</h2>
+                <div class="max-w-xl mx-auto">
+                    <div class="relative">
+                        <div class="absolute left-4 top-0 h-full w-0.5 bg-slate-300"></div>
+                        <div class="space-y-8">
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-600 font-bold">1</div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                    <h4 class="font-semibold text-slate-800">Unit 1: Foundational Concepts</h4>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-600 font-bold">2</div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                    <h4 class="font-semibold text-slate-800">Unit 2: System Modeling & Data Characterization</h4>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-600 font-bold">3</div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                    <h4 class="font-semibold text-slate-800">Unit 3: The Wireless Channel & Its Imperfections</h4>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-600 font-bold">4</div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                    <h4 class="font-semibold text-slate-800">Unit 4: Control & Quality of Service</h4>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-600 font-bold">5</div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                    <h4 class="font-semibold text-slate-800">Unit 5: Advanced Networking & Security</h4>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-600 font-bold">6</div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                    <h4 class="font-semibold text-slate-800">Unit 6: Advanced Robotic Control & Interaction</h4>
+                                </div>
+                            </div>
+                            <div class="relative pl-12">
+                                <div class="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white border-2 border-slate-300 text-slate-600 font-bold">7</div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                    <h4 class="font-semibold text-slate-800">Unit 7: System Validation & Applications</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="project" class="min-h-screen flex items-center justify-center py-20 md:py-32 section-glow">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-slate-900">The Capstone: <span class="gradient-text">The Final Project</span></h2>
+                <p class="text-lg text-slate-600 max-w-4xl mx-auto leading-relaxed mb-8">
+                    The final project is the centerpiece of this course. Working in interdisciplinary teams, you will design, implement, and validate a complete teleoperation system. This is your chance to build something complex, solve real engineering problems, and create a portfolio-worthy project.
+                </p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 text-sm text-center">
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">1. Design Architecture</div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">2. Implement with Hardware</div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">3. Integrate Advanced Features</div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">4. Validate with Data</div>
+                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm sm:col-span-2 lg:col-span-1">5. Demonstrate System</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="evaluation" class="min-h-screen flex items-center justify-center py-20 md:py-24 bg-slate-100/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Evaluation Method</h2>
+                <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <ul class="space-y-4 text-lg text-slate-700">
+                        <li class="flex justify-between items-center"><span>PL: Laboratory Sessions</span><span class="font-bold text-blue-600">30%</span></li>
+                        <li class="flex justify-between items-center"><span>Ex1: Mid-Term Examination</span><span class="font-bold text-blue-600">20%</span></li>
+                        <li class="flex justify-between items-center"><span>TA: Final Project</span><span class="font-bold text-blue-600">20%</span></li>
+                        <li class="flex justify-between items-center"><span>Ex2: Final Examination</span><span class="font-bold text-blue-600">30%</span></li>
+                    </ul>
+                    <div class="mt-8 pt-6 border-t border-slate-200 text-center text-slate-500">
+                        <p class="font-semibold text-slate-700 mb-2">Final Grade Formula:</p>
+                        <p class="text-lg font-mono bg-slate-100 text-slate-800 p-3 rounded-md">Nf = (3*PL + 2*Ex1 + 2*TA + 3*Ex2) / 10</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="py-12 bg-white border-t border-slate-200">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-8 text-slate-800">Instructors</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-12">
+                <div class="text-center">
+                    <img src="assets/AlexisMeneses.jpeg" alt="Alexis Meneses" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/128x128/e2e8f0/334155?text=AM';">
+                    <h3 class="font-semibold text-slate-700">Alexis Jose Meneses Carnero</h3>
+                    <p class="text-slate-500">amenesesc@pucp.edu.pe</p>
+                </div>
+                <div class="text-center">
+                    <img src="assets/DavidChavez.jpeg" alt="Pastor Chavez" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/128x128/e2e8f0/334155?text=DC';">
+                    <h3 class="font-semibold text-slate-700">Pastor David Chavez Muñoz</h3>
+                    <p class="text-slate-500">dchavez@pucp.edu.pe</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Keyboard Navigation Script
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = Array.from(document.querySelectorAll('main > section'));
+            if (sections.length === 0) return;
+
+            // Function to scroll to a section
+            const scrollToSection = (sectionId) => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+            
+            // Set initial hash to the first section if none is present
+            if (!window.location.hash && sections.length > 0) {
+                 window.location.hash = sections[0].id;
+            }
+
+            document.addEventListener('keydown', (event) => {
+                const currentHash = window.location.hash.substring(1);
+                const currentIndex = sections.findIndex(sec => sec.id === currentHash);
+
+                if (event.key === 'ArrowRight') {
+                    if (currentIndex > -1 && currentIndex < sections.length - 1) {
+                        const nextSectionId = sections[currentIndex + 1].id;
+                        window.location.hash = nextSectionId;
+                    }
+                } else if (event.key === 'ArrowLeft') {
+                     if (currentIndex > 0) {
+                        const prevSectionId = sections[currentIndex - 1].id;
+                        window.location.hash = prevSectionId;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
